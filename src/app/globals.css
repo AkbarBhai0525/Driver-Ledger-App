@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom print media query to hide web elements and format reports */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  header, nav, button, select, input, .print\:hidden {
+    display: none !important;
+  }
+  .print\:block {
+    display: block !important;
+  }
+  .bg-white, .bg-gray-50, .bg-radial {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: #d1d5db !important;
+  }
+  .shadow-xl, .shadow-2xl, .shadow-md, .shadow-sm {
+    box-shadow: none !important;
+  }
+}

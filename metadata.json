@@ -1,0 +1,6 @@
+{
+  "name": "Daily Work Ledger",
+  "description": "A digital ledger application for daily work calculations including vehicle kilometers, money received, wallet balance, expenses, and toll/parking logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
