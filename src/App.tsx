@@ -360,8 +360,10 @@ export default function App() {
     const todayExpenses = todayExps.reduce((sum, e) => sum + e.amount, 0) + todayTolls.reduce((sum, t) => sum + t.amount, 0);
 
     const todayPetrolCng = todayExps.filter((e) => e.category === 'Petrol' || e.category === 'CNG').reduce((sum, e) => sum + e.amount, 0);
-    const todayToll = todayTolls.filter((t) => t.type === 'Toll').reduce((sum, t) => sum + t.amount, 0);
-    const todayParking = todayTolls.filter((t) => t.type === 'Parking').reduce((sum, t) => sum + t.amount, 0);
+    const todayToll = todayTolls.filter((t) => t.type === 'Toll').reduce((sum, t) => sum + t.amount, 0) +
+      todayExps.filter((e) => e.category === 'Toll').reduce((sum, e) => sum + e.amount, 0);
+    const todayParking = todayTolls.filter((t) => t.type === 'Parking').reduce((sum, t) => sum + t.amount, 0) +
+      todayExps.filter((e) => e.category === 'Parking').reduce((sum, e) => sum + e.amount, 0);
 
     const todayAttendance = todayAttendances[0]?.status;
     const todayAttendanceDetails = todayAttendances[0] ? {

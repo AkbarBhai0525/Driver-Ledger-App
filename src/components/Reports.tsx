@@ -90,10 +90,15 @@ export default function Reports({ kms, moneys, expenses, tolls, isDemo, onExport
 
     const petrolCost = filteredData.expenses.filter((e) => e.category === 'Petrol').reduce((sum, e) => sum + e.amount, 0);
     const cngCost = filteredData.expenses.filter((e) => e.category === 'CNG').reduce((sum, e) => sum + e.amount, 0);
-    const otherExp = filteredData.expenses.filter((e) => e.category === 'Other').reduce((sum, e) => sum + e.amount, 0);
+    const otherExp = filteredData.expenses
+      .filter((e) => e.category !== 'Petrol' && e.category !== 'CNG' && e.category !== 'Toll' && e.category !== 'Parking')
+      .reduce((sum, e) => sum + e.amount, 0);
 
-    const tollCost = filteredData.tolls.filter((t) => t.type === 'Toll').reduce((sum, t) => sum + t.amount, 0);
-    const parkingCost = filteredData.tolls.filter((t) => t.type === 'Parking').reduce((sum, t) => sum + t.amount, 0);
+    const tollCost = filteredData.tolls.filter((t) => t.type === 'Toll').reduce((sum, t) => sum + t.amount, 0) +
+      filteredData.expenses.filter((e) => e.category === 'Toll').reduce((sum, e) => sum + e.amount, 0);
+
+    const parkingCost = filteredData.tolls.filter((t) => t.type === 'Parking').reduce((sum, t) => sum + t.amount, 0) +
+      filteredData.expenses.filter((e) => e.category === 'Parking').reduce((sum, e) => sum + e.amount, 0);
 
     const totalExpenses = petrolCost + cngCost + otherExp + tollCost + parkingCost;
     const periodBalance = totalReceived - totalExpenses;

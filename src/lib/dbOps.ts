@@ -149,7 +149,7 @@ export const dbOps = {
     async findUserById(id: string) {
         const activeDb = await getDb();
         if (activeDb) {
-            const query: any = ObjectId.isValid(id) ? { _id: new ObjectId(id) } : { _id: id };
+            const query: any = ObjectId.isValid(id) ? { _id: { $in: [id, new ObjectId(id)] } } : { _id: id };
             return await activeDb.collection('users').findOne(query);
         } else {
             const fb = readFallback();
@@ -203,7 +203,7 @@ export const dbOps = {
             totalKm: Number(record.nightKm) - Number(record.morningKm),
         };
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             await activeDb.collection('kilometers').updateOne(query, { $set: updateData });
             return { id: recordId, ...updateData };
         } else {
@@ -221,7 +221,7 @@ export const dbOps = {
     async deleteKilometer(userId: string, recordId: string) {
         const activeDb = await getDb();
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             const res = await activeDb.collection('kilometers').deleteOne(query);
             return res.deletedCount > 0;
         } else {
@@ -281,7 +281,7 @@ export const dbOps = {
             notes: record.notes || '',
         };
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             await activeDb.collection('received_money').updateOne(query, { $set: updateData });
             return { id: recordId, ...updateData };
         } else {
@@ -299,7 +299,7 @@ export const dbOps = {
     async deleteMoney(userId: string, recordId: string) {
         const activeDb = await getDb();
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             const res = await activeDb.collection('received_money').deleteOne(query);
             return res.deletedCount > 0;
         } else {
@@ -359,7 +359,7 @@ export const dbOps = {
             notes: record.notes || '',
         };
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             await activeDb.collection('expenses').updateOne(query, { $set: updateData });
             return { id: recordId, ...updateData };
         } else {
@@ -377,7 +377,7 @@ export const dbOps = {
     async deleteExpense(userId: string, recordId: string) {
         const activeDb = await getDb();
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             const res = await activeDb.collection('expenses').deleteOne(query);
             return res.deletedCount > 0;
         } else {
@@ -439,7 +439,7 @@ export const dbOps = {
             notes: record.notes || '',
         };
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             await activeDb.collection('toll_parking').updateOne(query, { $set: updateData });
             return { id: recordId, ...updateData };
         } else {
@@ -457,7 +457,7 @@ export const dbOps = {
     async deleteTollParking(userId: string, recordId: string) {
         const activeDb = await getDb();
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             const res = await activeDb.collection('toll_parking').deleteOne(query);
             return res.deletedCount > 0;
         } else {
@@ -518,7 +518,7 @@ export const dbOps = {
             notes: record.notes || '',
         };
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             const unsetFields: any = {};
             const setFields: any = { ...updateData };
             if (!updateData.category) {
@@ -556,7 +556,7 @@ export const dbOps = {
     async deleteAttendance(userId: string, recordId: string) {
         const activeDb = await getDb();
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             const res = await activeDb.collection('attendance').deleteOne(query);
             return res.deletedCount > 0;
         } else {
@@ -609,7 +609,7 @@ export const dbOps = {
     async deleteLocation(userId: string, recordId: string) {
         const activeDb = await getDb();
         if (activeDb) {
-            const query: any = ObjectId.isValid(recordId) ? { _id: new ObjectId(recordId), userId } : { _id: recordId, userId };
+            const query: any = ObjectId.isValid(recordId) ? { _id: { $in: [recordId, new ObjectId(recordId)] }, userId } : { _id: recordId, userId };
             const res = await activeDb.collection('locations').deleteOne(query);
             return res.deletedCount > 0;
         } else {

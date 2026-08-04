@@ -114,7 +114,18 @@ export default function Dashboard({
     if (!eAmt || amt <= 0) { showToast('Enter a valid amount', 'error'); return; }
     setSubmitting(true);
     try {
-      await onAddExpense({ date: eDate, time: eTime, category: eCat, amount: amt, notes: eNotes });
+      if (eCat === 'Toll' || eCat === 'Parking') {
+        await onAddTollParking({
+          date: eDate,
+          time: eTime,
+          type: eCat,
+          amount: amt,
+          location: eNotes || 'General Location',
+          notes: eNotes,
+        });
+      } else {
+        await onAddExpense({ date: eDate, time: eTime, category: eCat, amount: amt, notes: eNotes });
+      }
       setEAmt(''); setENotes(''); closeModal();
       showToast('Expense recorded', 'success');
     } catch { showToast('Failed to save', 'error'); }
@@ -184,8 +195,13 @@ export default function Dashboard({
         setLocLoading(false);
         await saveLocation(lat, lon, address);
       },
-      (err) => { setLocStatus('Location access denied'); setLocLoading(false); showToast('Location error: ' + err.message, 'error'); },
-      { timeout: 10000, maximumAge: 0, enableHighAccuracy: true }
+      (err) => {
+        setLocStatus('Location access denied');
+        setLocLoading(false);
+        showToast('Location error: ' + err.message, 'error');
+        alert("Location access is disabled or device GPS is off.\n\nTo log your location:\n1. Click the Lock/Settings icon next to the URL in your browser address bar and set Location to 'Allow'.\n2. Make sure your phone/device GPS location services are turned ON.");
+      },
+      { enableHighAccuracy: true }
     );
   };
 
@@ -537,6 +553,7 @@ export default function Dashboard({
                 </form>
               </>
             )}
+
 
           </div>
         </div>,
