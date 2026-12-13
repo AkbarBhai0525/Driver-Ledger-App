@@ -1,33 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { dbOps } from '@/src/lib/dbOps';
-import { getAuthUser } from '@/src/lib/auth';
 
-export async function GET(req: NextRequest) {
-    const userId = getAuthUser(req);
-    if (!userId) {
-        return NextResponse.json({ error: 'Access token required or invalid' }, { status: 401 });
-    }
+export const dynamic = 'force-dynamic';
+
+const DEFAULT_USER_ID = 'default-user';
+
+export async function GET() {
     try {
-        const list = await dbOps.getLocations(userId);
+        const list = await dbOps.getLocations(DEFAULT_USER_ID);
         return NextResponse.json(list);
-    } catch (err) {
+    } catch {
         return NextResponse.json({ error: 'Failed to fetch location logs' }, { status: 500 });
     }
 }
 
 export async function POST(req: NextRequest) {
-    const userId = getAuthUser(req);
-    if (!userId) {
-        return NextResponse.json({ error: 'Access token required or invalid' }, { status: 401 });
-    }
     try {
         const body = await req.json();
-        if (!body.latitude || !body.longitude || !body.areaName) {
+        const lat = Number(body.latitude);
+        const lon = Number(body.longitude);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon) || !body.areaName) {
             return NextResponse.json({ error: 'Missing coordinates or area name' }, { status: 400 });
         }
-        const created = await dbOps.createLocation(userId, body);
+        const created = await dbOps.createLocation(DEFAULT_USER_ID, {
+            latitude: lat,
+            longitude: lon,
+            areaName: body.areaName,
+            timestamp: body.timestamp,
+        });
         return NextResponse.json(created, { status: 201 });
-    } catch (err) {
+    } catch {
         return NextResponse.json({ error: 'Failed to save location log' }, { status: 500 });
     }
 }

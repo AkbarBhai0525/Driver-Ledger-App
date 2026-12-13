@@ -14,27 +14,33 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Custom print media query to hide web elements and format reports */
-@media print {
-  body {
-    background: white !important;
-    color: black !important;
-  }
-  header, nav, button, select, input, .print\:hidden {
-    display: none !important;
-  }
-  .print\:block {
-    display: block !important;
-  }
-  .bg-white, .bg-gray-50, .bg-radial {
-    background: transparent !important;
-    box-shadow: none !important;
-    border-color: #d1d5db !important;
-  }
-  .shadow-xl, .shadow-2xl, .shadow-md, .shadow-sm {
-    box-shadow: none !important;
-  }
+.field-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+.dark .field-input {
+  border-color: #374151;
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+.dark .field-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
 }

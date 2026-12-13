@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-    title: 'Daily Work Ledger',
-    description: 'Log and track fuel kilometers, expenses, parking, tools, and daily duty attendance with cloud MongoDB backup or local standby storage.',
+    title: 'Route Tracker',
+    description: 'Log your current GPS location and track daily route history with distances and travel times.',
 };
 
 export default function RootLayout({
